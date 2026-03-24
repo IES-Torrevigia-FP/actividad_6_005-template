@@ -321,3 +321,32 @@ Tu repositorio de la Actividad 6.5 debe incluir:
 **Puntuación máxima: 10 puntos.**
 
 ---
+
+## 🤖 Evaluación automática y redacción de informe
+
+Esta actividad incluye una evaluación automática similar a la de la actividad anterior, adaptada a rebase interactivo y limpieza de historial:
+
+- Workflow: `.github/workflows/evaluacion.yml`
+- Script de evaluación: `tools/evaluar_repo.py`
+- Script de redacción IA: `tools/ai_redactor.py`
+
+### ¿Qué genera?
+
+Al ejecutarse en GitHub Actions, se generan los siguientes archivos en `reportes/`:
+
+- `informe.md` (resumen técnico de evaluación)
+- `informe.json` (métricas en formato estructurado)
+- `metricas.csv` (puntuaciones por criterio)
+- `arbol.txt` (resumen del árbol del repositorio)
+
+Si hay credenciales de IA configuradas en Secrets/Variables, también se generan:
+
+- `retro.md` (retroalimentación redactada por IA)
+- `retro.docx` (versión formal en Word)
+
+### Parámetros del workflow (`workflow_dispatch`)
+
+- `min_commits` (por defecto: `6`)
+- `required_files` (por defecto: `app.md,cp1-historial-original.txt,cp2-reword.txt,cp3-squash.txt,cp4-reordenar.txt,cp5-abortar-rebase.txt,reflexion-6-5.md`)
+
+---
